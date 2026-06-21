@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday shobana 💙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f4c81,#4facfe);
+overflow:hidden;
+min-height:100vh;
+text-align:center;
+color:white;
+}
+
+.container{
+padding-top:40px;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.slideshow img{
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid white;
+box-shadow:0 0 20px rgba(255,255,255,.4);
+}
+
+#message{
+width:80%;
+max-width:700px;
+margin:20px auto;
+font-size:1.2rem;
+line-height:1.6;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#0f4c81;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+color:#0f4c81;
+padding:30px;
+border-radius:20px;
+width:320px;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+<body>
+
+<audio autoplay loop controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday Shobana💙</h1>
+
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<h2 id="message"></h2>
+
+<br>
+
+<button onclick="openGift()">🎁 Open Surprise</button>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="card">
+
+<h2>For Shobanaa💖</h2>
+
+<p>
+Happy Birthday  💙✨<br><br>
+May your life be filled with happiness,
+success, love and endless smiles.
+Enjoy your special day! 🎂🎉
+</p>
+
+<br>
+
+<button onclick="closeGift()">Close</button>
+
+</div>
+</div>
+
+<script>
+
+// Typewriter
+
+const text =
+"Happy Birthday Madam 💙✨ May all your dreams come true and may your smile always stay bright!";
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("message").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,50);
+
+}
+
+}
+
+typeWriter();
+
+
+// Slideshow
+
+const photos = [
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg"
+];
+
+let index = 0;
+
+setInterval(()=>{
+
+index = (index + 1) % photos.length;
+
+document.getElementById("slide").src = photos[index];
+
+},2000);
+
+
+// Surprise Popup
+
+function openGift(){
+
+document.getElementById("popup").style.display="flex";
+
+confetti({
+particleCount:250,
+spread:140
+});
+
+}
+
+function closeGift(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+
+// Floating Hearts
+
+setInterval(()=>{
+
+let heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💙";
+
+heart.style.left = Math.random()*100 + "vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},400);
+
+</script>
+
+</body>
+</html>
